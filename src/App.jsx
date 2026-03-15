@@ -22,8 +22,7 @@ export default function App() {
   const [searchTerm, setSearchTerm] = useState("Batman");
   const [watchList, setWatchlist] = useState([]);
 
-  // const API_KEY = "ENTER_OMDB_API_KEY_HERE";
-  const API_KEY = "5d70f7c6";
+  const API_KEY = "ENTER_OMDB_API_KEY_HERE";
 
   const fetchMovies = async (query) => {
     // TODO 4:
