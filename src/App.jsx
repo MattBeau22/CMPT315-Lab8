@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import MovieGrid from "./components/MovieGrid.jsx";
+import MovieCard from "./components/MovieCard.jsx";
+import MovieCardWatchlist from "./components/MovieCardWatchlist.jsx";
+import WatchlistMovieGrid from "./components/WatchlistMovieGrid.jsx";
 
 export default function App() {
   // TODO 3:
@@ -11,19 +14,34 @@ export default function App() {
   // - error: empty string
   // - searchTerm: "Batman"
   // - watchlist: empty array
+  //DONE
 
-  const API_KEY = "ENTER_OMDB_API_KEY_HERE";
+  const [movies, setMovies] = useState([]);
+  const [isLoading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [searchTerm, setSearchTerm] = useState("Batman");
+  const [watchList, setWatchlist] = useState([]);
+
+  // const API_KEY = "ENTER_OMDB_API_KEY_HERE";
+  const API_KEY = "5d70f7c6";
 
   const fetchMovies = async (query) => {
     // TODO 4:
     // Before fetching:
     // - set isLoading to true
     // - clear the error message
+    // DONE?
+    setLoading(true);
+    setError("");
 
     if (!API_KEY || API_KEY === "ENTER_OMDB_API_KEY_HERE") {
       // Makes movies empty such as setMovies([])
       // Call setError with your error message such as “No API key”
       // Set isLoading to false;
+      // DONE?
+      setMovies([]);
+      setError("No API key");
+      setLoading(false);
       return;
     }
 
@@ -38,27 +56,47 @@ export default function App() {
       // Otherwise:
       // - set movies to [] (like TODO 4)
       // - set error to data.Error or “No movies found”
+      // DONE????
+      if (data.Response) {
+        setMovies(data.Search); //????????
+      } else {
+        setMovies([]);
+        setError(data.Error);
+      }
     } catch (err) {
       // TODO 6:
       // Set error to "Failed to fetch movies."
       // Set movies to []
+      // DONE
+      setError("Failed to fetch movies.");
+      setMovies([]);
     } finally {
       // TODO 7:
       // Set isLoading to false
+      // DONE
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     // TODO 8:
     // Call fetchMovies with searchTerm
-    // This should run on first load and when searchTerm changes.
+    // This should run on first load and when searchTerm changes. ///Why when search term changes?????????
+
+    fetchMovies(searchTerm);
   }, [searchTerm]);
 
-  const handleSearch = (newSearchTerm) => {
-    // TODO 9:
-    // Update searchTerm using the value received from SearchBar.
-    // Do not call fetchMovies directly here.
-  };
+  function StatusItem({ isTrue }) {
+    if (isTrue) {
+      return <p className="status">Loading...</p>;
+    } else if (error) {
+      return <p className="status error">{error}</p>;
+    } else if (movies.length === 0) {
+      return <p className="status">No movies found.</p>;
+    } else {
+      return <MovieGrid movies={movies} addToWatchlist={addToWatchlist} />;
+    }
+  }
 
   const addToWatchlist = (movie) => {
     setWatchlist((prevWatchlist) => {
@@ -72,12 +110,47 @@ export default function App() {
     });
   };
 
+  function WatchlistSection({ watchList }) {
+    console.log("Watchlist data:", watchList);
+    if (watchList.length === 0) {
+      return (
+        <div>
+          <h2>My Watchlist</h2>
+          <p>No movies in watchlist yet.</p>
+        </div>
+      );
+    } else {
+      return (
+        <div>
+          <h2>My Watchlist</h2>
+          {/* {watchList.map((movie) => (
+            <p key={movie.imdbID}>{movie.Title}</p>
+          ))} */}
+          <WatchlistMovieGrid movies={watchList} />
+        </div>
+      );
+    }
+  }
+
+  const handleSearch = (newSearchTerm) => {
+    // TODO 9:
+    // Update searchTerm using the value received from SearchBar.
+    // Do not call fetchMovies directly here.
+    // DONE
+    setSearchTerm(newSearchTerm);
+
+    console.log("New search term:", searchTerm);
+  };
+
   return (
     <div className="page">
       <Header title="Movie Search Engine" searchTerm={searchTerm} />
 
       {/* TODO 10:
-          Render SearchBar and pass handleSearch as onSearch */}
+          Render SearchBar and pass handleSearch as onSearch 
+          DONE*/}
+
+      <SearchBar onSearch={handleSearch} />
 
       <main className="panel">
         {/* TODO 11:
@@ -87,7 +160,9 @@ export default function App() {
             - Else if movies.length === 0, show
               <p className="status">No movies found.</p>
             - Otherwise render <MovieGrid movies={movies} addToWatchlist={addToWatchlist} />
+            DONE
         */}
+        <StatusItem isTrue={isLoading} />
 
         {/* TODO 11A:
             Add a watchlist section below the search results.
@@ -95,6 +170,7 @@ export default function App() {
             - If watchlist.length === 0, show "No movies in watchlist yet."
             - Otherwise map through watchlist and render each saved movie
         */}
+        <WatchlistSection watchList={watchList} />
       </main>
     </div>
   );

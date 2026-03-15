@@ -11,5 +11,11 @@ Requirements:
 export default function Header({ title, searchTerm }) {
   // TODO:
   // Replace return null with your JSX
-  return null;
+  return (
+    <div>
+      <h1>{title}</h1>
+      <p>Search for movies and make a watchlist</p>
+      <h2>You searched: {searchTerm}</h2>
+    </div>
+  );
 }

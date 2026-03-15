@@ -11,3 +11,11 @@ import "./App.css";
 //     <App />
 //   </React.StrictMode>
 // );
+//DONE
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  // StrictMode checks more things for development phase
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);

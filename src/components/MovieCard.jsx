@@ -22,6 +22,13 @@ export default function MovieCard({ movie, addToWatchlist }) {
               Add an "Add to Watchlist" button.
               When clicked, it should call addToWatchlist(movie).
           */}
+        <h3>{movie.Title}</h3>
+        <p>
+          {movie.Year} - {movie.Type}
+        </p>
+        <button type="button" onClick={() => addToWatchlist(movie)}>
+          Add to Watchlist
+        </button>
       </div>
     </article>
   );
